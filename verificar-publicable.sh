@@ -78,7 +78,12 @@ LIGAS_PUBLICAS='https?://(www\.)?habil\.mx([/ )"]|$)[^ )"]*'
 buscar() {
   local patron="$1" raiz="${2:-.}"
   local salida rc
-  salida=$(grep -rnIE --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=target \
+  # 🌳 En un ARBOL DE TRABAJO de git (git worktree) `.git` no es carpeta sino un ARCHIVO de una
+  # linea, «gitdir: /ruta/al/repo/.git/worktrees/…», y --exclude-dir no lo deja fuera: la ruta
+  # local del repo salia como patron prohibido y la puerta daba ROJO FALSO en todo arbol de
+  # trabajo (medido el 25-nov-2026 en los de este curso). --exclude=.git deja fuera ese archivo;
+  # no es contenido del curso, git no lo publica.
+  salida=$(grep -rnIE --exclude-dir=.git --exclude=.git --exclude-dir=node_modules --exclude-dir=target \
              --exclude="$LISTA" --exclude="$LISTA_INTERNA" -- "$patron" "$raiz" 2>&1); rc=$?
   case "$rc" in
     0) printf '%s\n' "$salida"; return 1 ;;
@@ -101,6 +106,12 @@ autoprueba() {
     ( cd "$tmp" && buscar "$patron" . >/dev/null 2>&1 ); [ "$?" -eq 1 ] || rc=1
     rm -f "$tmp/$f"
   done
+  # el archivo .git de un arbol de trabajo NO se revisa, y su vecino SI
+  printf 'gitdir: %s\n' "$patron" > "$tmp/.git"
+  ( cd "$tmp" && buscar "$patron" . >/dev/null 2>&1 ); [ "$?" -eq 0 ] || rc=1
+  printf '%s\n' "$patron" > "$tmp/es/leccion.md"
+  ( cd "$tmp" && buscar "$patron" . >/dev/null 2>&1 ); [ "$?" -eq 1 ] || rc=1
+  rm -f "$tmp/.git" "$tmp/es/leccion.md"
   # y el negativo: un patrón que no está NO debe dar positivo
   printf 'texto limpio\n' > "$tmp/es/leccion.md"
   ( cd "$tmp" && buscar 'PATRON_QUE_NO_EXISTE_EN_NINGUN_LADO' . >/dev/null 2>&1 ); [ "$?" -eq 0 ] || rc=1

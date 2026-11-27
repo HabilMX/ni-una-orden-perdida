@@ -31,4 +31,10 @@
 # termino tecnico; si la PO quiere los cinco idiomas, se amplia con su control positivo.
 [Cc]ertificaci[oó]n(es)?
 [Cc]ertificad[oa]s? (ISO|SOC|PCI|CMMI|ITIL|CKA|CKAD|AWS|Azure|GCP|[0-9]{4,5})
-(estamos|somos|est[aá]|est[aá]n|son|empresa|equipo|personal|ingenieros?|consultores?)[[:space:]]+certificad[oa]s?
+# 🔡 SIN DEPENDER DE MAYUSCULAS (PO, 25-nov-2026): una sola linea con cada letra en sus dos
+# casos —ASCII con corchete [cC], acentuadas en alternancia ((é|É)|[eE])—, asi caza cualquier
+# mezcla («Ingenieros CERTIFICADOS») sin -i ni locale y sin tocar el guion. Se genera, no se
+# teclea: sujetos en minuscula + certificad(o|a)s?, y cada letra a [xX]. Sujetos: estamos,
+# somos, esta(n), son, empresa, equipo, personal, ingeniero/a(s), consultor/es/a(s),
+# tecnico/a(s), especialista(s), desarrollador/es/a(s), analista(s).
+([eE][sS][tT][aA][mM][oO][sS]|[sS][oO][mM][oO][sS]|[eE][sS][tT]((á|Á)|[aA])|[eE][sS][tT]((á|Á)|[aA])[nN]|[sS][oO][nN]|[eE][mM][pP][rR][eE][sS][aA]|[eE][qQ][uU][iI][pP][oO]|[pP][eE][rR][sS][oO][nN][aA][lL]|[iI][nN][gG][eE][nN][iI][eE][rR]([oO]|[aA])[sS]?|[cC][oO][nN][sS][uU][lL][tT][oO][rR]([eE][sS]|[aA]|[aA][sS])?|[tT]((é|É)|[eE])[cC][nN][iI][cC]([oO]|[aA])[sS]?|[eE][sS][pP][eE][cC][iI][aA][lL][iI][sS][tT][aA][sS]?|[dD][eE][sS][aA][rR][rR][oO][lL][lL][aA][dD][oO][rR]([eE][sS]|[aA]|[aA][sS])?|[aA][nN][aA][lL][iI][sS][tT][aA][sS]?)[[:space:]]+[cC][eE][rR][tT][iI][fF][iI][cC][aA][dD]([oO]|[aA])[sS]?
