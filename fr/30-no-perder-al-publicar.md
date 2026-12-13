@@ -230,4 +230,4 @@ voir l'intégration sans conteneurs, l'annexe (leçons 31 et 32) se lit seulemen
 > pour ne pas répéter l'effet. Un envoi qui s'est mal passé est retenté par votre équipe d'exploitation comme un nouvel envoi, avec
 > la trace de la personne qui l'a fait et sans toucher à la base de données à la main.
 >
-> **[Demandez votre première conversation, sans frais.](https://wa.me/525667541323?text=Hola%2C%20vengo%20de%20GitHub%20%28Ni%20una%20orden%20perdida%29.%20Me%20interesa%20una%20primera%20conversaci%C3%B3n.%0AIndustria%3A%0APuesto%3A%0ASistemas%20principales%3A)**
+> **[Demandez votre premier échange, sans frais.](https://wa.me/525667541323?text=Hola%2C%20vengo%20de%20GitHub%20%28Ni%20una%20orden%20perdida%29.%20Me%20interesa%20una%20primera%20conversaci%C3%B3n.%0AIndustria%3A%0APuesto%3A%0ASistemas%20principales%3A)**
